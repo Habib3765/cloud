@@ -33,7 +33,6 @@ import ChevronRightIcon from "~icons/gravity-ui/chevron-right";
 import StorageIcon from "~icons/gravity-ui/database";
 import FolderIcon from "~icons/gravity-ui/folder";
 import SettingsIcon from "~icons/gravity-ui/gear";
-import LogoIcon from "~icons/gravity-ui/layers";
 import GridIcon from "~icons/gravity-ui/layout-header-cells";
 import TasksIcon from "~icons/gravity-ui/list-ul";
 import SearchIcon from "~icons/gravity-ui/magnifier";
@@ -178,16 +177,14 @@ function Sidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 px-4">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-          <LogoIcon className="size-4" />
-        </div>
+        <img src="/images/apple-touch-icon.png" alt="" className="size-9 shrink-0" />
         <div
           className={cn(
             "min-w-0 overflow-hidden whitespace-nowrap transition-[width,opacity] duration-200",
             collapsed && !mobile ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
           )}
         >
-          <p className="text-base font-semibold tracking-tight">Teldrive</p>
+          <p className="text-base font-semibold tracking-tight">Cloud</p>
           <p className="text-[10px] uppercase tracking-[0.16em] text-muted">{t("app.tagline")}</p>
         </div>
       </div>

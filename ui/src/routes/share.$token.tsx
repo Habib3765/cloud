@@ -17,7 +17,6 @@ import { useFormatBytes } from "@/lib/format";
 import { useAppLocale } from "@/lib/locale";
 import DownloadIcon from "~icons/gravity-ui/arrow-down-to-line";
 import UploadIcon from "~icons/gravity-ui/arrow-up-from-line";
-import LogoIcon from "~icons/gravity-ui/layers";
 import LinkIcon from "~icons/gravity-ui/link";
 import PencilIcon from "~icons/gravity-ui/pencil";
 import PlusIcon from "~icons/gravity-ui/plus";
@@ -347,11 +346,9 @@ function PublicSharePage() {
     <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
       <header className="shrink-0 border-b border-border bg-surface/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center gap-3 px-4 sm:px-6">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <LogoIcon className="size-5" />
-          </div>
+          <img src="/images/apple-touch-icon.png" alt="" className="size-9 shrink-0" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Teldrive</p>
+            <p className="text-sm font-semibold">Cloud</p>
             <p className="truncate text-xs text-muted">
               {share
                 ? `${share.file.name} · ${share.file.kind === "folder" ? t("pub.sharedFolder") : formatBytes(share.file.size ?? 0)}`
