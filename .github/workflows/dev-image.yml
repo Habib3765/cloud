@@ -81,7 +81,7 @@ jobs:
           context: image-context
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/${{ github.repository }}:dev
+          tags: ghcr.io/habib3765/cloud:dev
           labels: |
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
