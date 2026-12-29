@@ -159,9 +159,7 @@ function LoginPage() {
   return (
     <main className="grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.1fr)_minmax(24rem,0.9fr)]">
       <section className="hidden border-r border-border bg-sidebar/70 p-12 lg:flex lg:flex-col lg:justify-between">
-        <div className="flex size-11 items-center justify-center rounded-xl bg-accent font-semibold text-accent-foreground">
-          TD
-        </div>
+        <img src="/images/apple-touch-icon.png" alt="" className="size-11" />
         <div className="my-auto max-w-xl">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-accent">
             {t("login.kicker")}
