@@ -6,6 +6,9 @@ import { toast } from "sonner";
 import PhoneIcon from "~icons/gravity-ui/person";
 import QrIcon from "~icons/gravity-ui/qr-code";
 import ShieldIcon from "~icons/gravity-ui/shield-check";
+import FolderIcon from "~icons/gravity-ui/folder";
+import PlayIcon from "~icons/gravity-ui/play";
+import LinkIcon from "~icons/gravity-ui/link";
 import { $api } from "@/api/client";
 import { userMessage } from "@/api/errors";
 import { newIdempotencyKey } from "@/features/shared/idempotency";
@@ -37,6 +40,31 @@ export const Route = createFileRoute("/login")({
 
 function isSession(value: unknown): value is CookieSession {
   return Boolean(value && typeof value === "object" && "authenticated" in value);
+}
+
+const features = [
+  { Icon: FolderIcon, title: "All your files", text: "Organised in folders, on any device" },
+  { Icon: PlayIcon, title: "Instant preview", text: "Watch and view without downloading" },
+  { Icon: LinkIcon, title: "Easy sharing", text: "Send a file with a simple link" },
+];
+
+const glow = (percent: number) => `color-mix(in srgb, var(--accent) ${percent}%, transparent)`;
+
+function Brand() {
+  return (
+    <div className="flex items-center gap-3">
+      <img
+        src="/images/apple-touch-icon.png"
+        alt=""
+        className="size-12 rounded-xl"
+        style={{ boxShadow: `0 8px 32px ${glow(30)}` }}
+      />
+      <div>
+        <p className="text-xl font-semibold tracking-tight">Cloud</p>
+        <p className="text-[10px] uppercase tracking-[0.24em] text-muted">Cloud Drive</p>
+      </div>
+    </div>
+  );
 }
 
 function LoginPage() {
@@ -157,22 +185,58 @@ function LoginPage() {
   }, [method]);
 
   return (
-    <main className="grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.1fr)_minmax(24rem,0.9fr)]">
-      <section className="hidden border-r border-border bg-sidebar/70 p-12 lg:flex lg:flex-col lg:justify-between">
-        <img src="/images/apple-touch-icon.png" alt="" className="size-11" />
-        <div className="my-auto max-w-xl">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-accent">
-            {t("login.kicker")}
+    <main
+      className="grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.15fr)_minmax(26rem,0.85fr)]"
+      style={{
+        backgroundImage: `radial-gradient(60rem 40rem at 0% 0%, ${glow(14)}, transparent 70%), radial-gradient(45rem 35rem at 100% 100%, ${glow(10)}, transparent 70%)`,
+      }}
+    >
+      <section className="hidden border-r border-border p-12 lg:flex lg:flex-col lg:justify-between xl:p-16">
+        <Brand />
+        <div className="my-auto max-w-xl py-10">
+          <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight xl:text-6xl">
+            Your files.
+            <br />
+            <span className="text-accent">Always with you.</span>
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-7 text-muted">
+            Your personal cloud drive, powered by Telegram.
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight">{t("login.heroTitle")}</h1>
-          <p className="mt-4 max-w-lg text-sm leading-6 text-muted">{t("login.heroDescription")}</p>
+          <ul className="mt-10 space-y-3">
+            {features.map(({ Icon, title, text }) => (
+              <li
+                key={title}
+                className="flex max-w-md items-center gap-4 rounded-2xl border border-border bg-surface/60 p-4 backdrop-blur"
+              >
+                <span
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl text-accent"
+                  style={{ background: glow(14) }}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <span>
+                  <span className="block text-sm font-medium">{title}</span>
+                  <span className="block text-xs text-muted">{text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="text-xs text-muted">Private workspace</p>
       </section>
-      <section className="flex items-center justify-center p-4 sm:p-8 lg:p-12">
-        <Card className="w-full max-w-md border border-border bg-surface/90 shadow-xl">
+      <section className="flex flex-col items-center justify-center gap-8 px-4 py-10 sm:p-8 lg:p-12">
+        <div className="lg:hidden">
+          <Brand />
+        </div>
+        <Card
+          className="w-full max-w-md rounded-3xl border border-border bg-surface/80 p-2 backdrop-blur-xl"
+          style={{ boxShadow: `0 24px 80px ${glow(12)}` }}
+        >
           <Card.Header className="block px-6 pt-6">
-            <Card.Title>{t("login.cardTitle")}</Card.Title>
-            <Card.Description>{t("login.cardDescription")}</Card.Description>
+            <Card.Title className="text-2xl font-semibold tracking-tight">Welcome back</Card.Title>
+            <Card.Description className="mt-1 text-sm">
+              {t("login.cardTitle")}
+            </Card.Description>
           </Card.Header>
           <Card.Content className="space-y-5 px-6 pb-6">
             <Tabs
@@ -198,6 +262,7 @@ function LoginPage() {
                     <Label>{t("login.phoneLabel")}</Label>
                     <Input
                       autoFocus
+                      className="h-12 text-base"
                       placeholder="+12025550123"
                       value={phone}
                       onChange={(event) => setPhone(event.target.value)}
@@ -210,6 +275,7 @@ function LoginPage() {
                     <Label>{t("login.codeLabel")}</Label>
                     <Input
                       autoFocus
+                      className="h-12 text-base"
                       inputMode="numeric"
                       value={code}
                       onChange={(event) => setCode(event.target.value)}
@@ -221,6 +287,7 @@ function LoginPage() {
                     <Label>{t("login.passwordLabel")}</Label>
                     <Input
                       autoFocus
+                      className="h-12 text-base"
                       type="password"
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
@@ -228,7 +295,7 @@ function LoginPage() {
                   </TextField>
                 )}
                 <Button
-                  className="w-full"
+                  className="h-12 w-full text-base font-semibold"
                   onPress={submitPhone}
                   isDisabled={
                     pending ||
@@ -273,6 +340,9 @@ function LoginPage() {
             </Tabs>
           </Card.Content>
         </Card>
+        <p className="text-center text-xs text-muted lg:hidden">
+          Your personal cloud drive, powered by Telegram.
+        </p>
       </section>
     </main>
   );
