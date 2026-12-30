@@ -28,12 +28,15 @@ import { useTheme } from "@/lib/theme";
 import LogoutIcon from "~icons/gravity-ui/arrow-right-from-square";
 import MenuIcon from "~icons/gravity-ui/bars";
 import BookmarkIcon from "~icons/gravity-ui/bookmark";
+import RecentIcon from "~icons/gravity-ui/clock";
+import SharedIcon from "~icons/gravity-ui/link";
+import SharedWithMeIcon from "~icons/gravity-ui/person";
+import TrashIcon from "~icons/gravity-ui/trash-bin";
 import ChevronLeftIcon from "~icons/gravity-ui/chevron-left";
 import ChevronRightIcon from "~icons/gravity-ui/chevron-right";
 import StorageIcon from "~icons/gravity-ui/database";
 import FolderIcon from "~icons/gravity-ui/folder";
 import SettingsIcon from "~icons/gravity-ui/gear";
-import GridIcon from "~icons/gravity-ui/layout-header-cells";
 import TasksIcon from "~icons/gravity-ui/list-ul";
 import SearchIcon from "~icons/gravity-ui/magnifier";
 import MoonIcon from "~icons/gravity-ui/moon";
@@ -48,14 +51,14 @@ import { preferencesQueryOptions } from "../lib/preferences";
 import { getQueryClient } from "../lib/queryClient";
 
 const mainNav = [
-  { key: "files", icon: GridIcon, path: "/files" },
-  { key: "recent", icon: TasksIcon, path: "/files", recent: true },
+  { key: "files", icon: FolderIcon, path: "/files" },
+  { key: "recent", icon: RecentIcon, path: "/files", recent: true },
   { key: "bookmarks", icon: BookmarkIcon, path: "/files", bookmarked: true },
-  { key: "shared", icon: FolderIcon, path: "/shared" },
-  { key: "sharedWithMe", icon: FolderIcon, path: "/shared-with-me" },
+  { key: "shared", icon: SharedIcon, path: "/shared" },
+  { key: "sharedWithMe", icon: SharedWithMeIcon, path: "/shared-with-me" },
   { key: "storage", icon: StorageIcon, path: "/storage" },
   { key: "tasks", icon: TasksIcon, path: "/tasks", capability: "system.manageJobs" },
-  { key: "trash", icon: GridIcon, path: "/trash" },
+  { key: "trash", icon: TrashIcon, path: "/trash" },
 ] as const;
 
 const DESKTOP_BREAKPOINT = 1024;
@@ -487,7 +490,13 @@ function Layout() {
       navigate={(path) => navigate({ to: String(path) })}
       useHref={(path) => String(path)}
     >
-      <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <div
+        className="flex h-dvh w-full overflow-hidden bg-background text-foreground"
+        style={{
+          backgroundImage:
+            "radial-gradient(60rem 40rem at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%)",
+        }}
+      >
         {desktop && <Sidebar collapsed={collapsed} />}
         {!desktop && mobileOpen && (
           <div
