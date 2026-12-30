@@ -394,7 +394,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "browser.gridView": "Grid view",
     "browser.files": "Files and folders",
     "browser.emptyTitle": "This folder is empty",
-    "browser.emptyHint": "This folder is empty.",
+    "browser.emptyHint": "Files you add will appear here.",
     "browser.selectName": "Select {name}",
     "browser.folderKind": "Folder",
     "browser.openFolder": "Open containing folder {location}",
