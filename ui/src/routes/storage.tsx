@@ -90,7 +90,7 @@ function StoragePage() {
     <Page>
       <PageHeader title={t("storage.title")} description={t("storage.desc")} />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
         <StatCard
           label={t("storage.total")}
           value={formatBytes(summary.logicalBytes)}
