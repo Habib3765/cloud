@@ -364,6 +364,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "selection.stopSharing": "Stop sharing",
     "shared.emptyWithMe": "Files and folders shared with you appear here.",
     "shared.emptyShared": "Files and folders you shared appear here.",
+    "shared.nothingShared": "Nothing shared yet",
     "shared.emptyFolder": "This shared folder is empty.",
     "trash.restored": "{name} restored",
     "trash.restoreFailed": "File could not be restored",

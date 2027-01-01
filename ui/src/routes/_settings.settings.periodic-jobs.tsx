@@ -303,13 +303,13 @@ function PeriodicJobCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <Typography type="h3" className="truncate text-sm font-semibold">
-              {job.id}
+              {job.id?.replace(/^teldrive/, "cloud")}
             </Typography>
             <Chip size="sm" variant="tertiary" color={job.paused ? "warning" : "success"}>
               {t(job.paused ? "jobs.pausedChip" : "jobs.activeChip")}
             </Chip>
             <Chip size="sm" variant="tertiary">
-              {job.kind}
+              {job.kind?.replace(/^teldrive/, "cloud")}
             </Chip>
           </div>
           <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">

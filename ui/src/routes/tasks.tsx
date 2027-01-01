@@ -390,7 +390,7 @@ function TaskRow({
   retryPending: boolean;
   deletePending: boolean;
 }) {
-  const title = `${task.type} #${task.id}`;
+  const title = `${task.type.replace(/^teldrive/, "cloud")} #${task.id}`;
   const canRetry = ["cancelled", "discarded", "retryable"].includes(task.status);
   const { t } = useAppLocale();
   const formatDateTime = useDateTimeFormatter();

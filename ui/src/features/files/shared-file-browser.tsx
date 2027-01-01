@@ -405,6 +405,7 @@ export function SharedFileBrowser({ mode, search, navigate }: SharedFileBrowserP
               </div>
             ) : undefined
           }
+          emptyTitle={atRoot ? t("shared.nothingShared") : undefined}
           emptyHint={
             atRoot
               ? mode === "with-me"

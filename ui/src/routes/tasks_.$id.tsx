@@ -126,7 +126,7 @@ function TaskDetailPage() {
               {task.description ?? defaultTaskDescription(task)}
             </Typography>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-              <span className="font-medium text-foreground">{task.type}</span>
+              <span className="font-medium text-foreground">{task.type.replace(/^teldrive/, "cloud")}</span>
               <span className="font-mono">ID {task.id}</span>
               {task.parentId && (
                 <Link
@@ -638,7 +638,7 @@ function statusSummary(
 }
 
 function defaultTaskDescription(task: TaskOut) {
-  return task.type;
+  return task.type.replace(/^teldrive/, "cloud");
 }
 
 function hasJsonValue(value: unknown) {
