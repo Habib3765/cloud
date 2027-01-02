@@ -68,6 +68,7 @@ type FileBrowserProps = {
   onLoadMore?: () => void;
   emptyHint?: string;
   emptyTitle?: string;
+  emptyAction?: ReactNode;
   hideFolderControls?: boolean;
   showLocations?: boolean;
   onOpenContainingFolder?: (file: FileEntry) => void;
@@ -97,6 +98,7 @@ export function FileBrowser({
   onLoadMore,
   emptyHint,
   emptyTitle,
+  emptyAction,
   hideFolderControls = false,
   showLocations = false,
   onOpenContainingFolder,
@@ -195,6 +197,7 @@ export function FileBrowser({
               onLoadMore={onLoadMore}
               emptyHint={resolvedEmptyHint}
               emptyTitle={resolvedEmptyTitle}
+              emptyAction={emptyAction}
               showLocations={showLocations}
               onOpenContainingFolder={onOpenContainingFolder}
             />
@@ -222,6 +225,7 @@ function FileCollection({
   onLoadMore,
   emptyHint,
   emptyTitle,
+  emptyAction,
   showLocations,
   onOpenContainingFolder,
 }: {
@@ -240,6 +244,7 @@ function FileCollection({
   onLoadMore?: () => void;
   emptyHint: string;
   emptyTitle: string;
+  emptyAction?: ReactNode;
   showLocations: boolean;
   onOpenContainingFolder?: (file: FileEntry) => void;
 }) {
@@ -287,6 +292,9 @@ function FileCollection({
           </div>
           <p className="text-base font-semibold tracking-tight">{emptyTitle}</p>
           <p className="mt-1 text-xs text-muted">{emptyHint}</p>
+          {emptyAction ? (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{emptyAction}</div>
+          ) : null}
         </div>
       )}
       className={`h-full min-h-0 overflow-x-hidden overflow-y-auto outline-none ${hasSelection ? "pb-24" : ""}`}

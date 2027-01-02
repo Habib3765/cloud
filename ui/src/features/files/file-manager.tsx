@@ -896,6 +896,36 @@ export function FileManagerPage({
                 ? t("manager.bookmarksHint")
                 : undefined
         }
+        emptyAction={
+          searchMode || search.recent || search.bookmarked ? undefined : (
+            <>
+              <Button
+                variant="primary"
+                onPress={() => {
+                  setActivePane(pane);
+                  const ref =
+                    pane === "secondary"
+                      ? secondaryUploadFilesTriggerRef
+                      : primaryUploadFilesTriggerRef;
+                  ref.current?.click();
+                }}
+              >
+                <UploadIcon className="size-4" />
+                {t("files.uploadFiles")}
+              </Button>
+              <Button
+                variant="secondary"
+                onPress={() => {
+                  setActivePane(pane);
+                  setFolderDialogOpen(true);
+                }}
+              >
+                <PlusIcon className="size-4" />
+                {t("files.newFolder")}
+              </Button>
+            </>
+          )
+        }
         onOpenContainingFolder={
           searchMode || search.bookmarked || search.recent
             ? (file) => {
