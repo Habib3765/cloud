@@ -636,7 +636,6 @@ export function FileManagerPage({
             isIconOnly
             size="sm"
             variant="secondary"
-            className="max-lg:hidden"
             aria-label={t("manager.openSplit")}
             onPress={openSplitView}
           >
