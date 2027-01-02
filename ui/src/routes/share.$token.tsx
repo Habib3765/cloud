@@ -11,13 +11,16 @@ import { FilePreviewDialog, isPreviewable } from "@/components/file-preview-dial
 import { Page, PageContent } from "@/components/page";
 import { copyText } from "@/features/files/download";
 import { FileBrowser, type FileBrowserView } from "@/features/files/file-browser";
+import { FileTypeIcon } from "@/features/files/file-type-icon";
 import { SelectionActionButton } from "@/features/files/file-selection-toolbar";
 import { newIdempotencyKey } from "@/features/shared/idempotency";
 import { useFormatBytes } from "@/lib/format";
 import { useAppLocale } from "@/lib/locale";
 import DownloadIcon from "~icons/gravity-ui/arrow-down-to-line";
 import UploadIcon from "~icons/gravity-ui/arrow-up-from-line";
+import EyeIcon from "~icons/gravity-ui/eye";
 import LinkIcon from "~icons/gravity-ui/link";
+import LockIcon from "~icons/gravity-ui/lock";
 import PencilIcon from "~icons/gravity-ui/pencil";
 import PlusIcon from "~icons/gravity-ui/plus";
 import TrashIcon from "~icons/gravity-ui/trash-bin";
@@ -343,35 +346,44 @@ function PublicSharePage() {
   };
 
   return (
-    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
-      <header className="shrink-0 border-b border-border bg-surface/80 backdrop-blur-xl">
+    <div className="relative flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 size-[32rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+      />
+      <header className="relative shrink-0 border-b border-border bg-surface/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center gap-3 px-4 sm:px-6">
-          <img src="/images/apple-touch-icon.png" alt="" className="size-9 shrink-0" />
+          <img src="/images/apple-touch-icon.png" alt="" className="size-10 shrink-0" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Cloud</p>
-            <p className="truncate text-xs text-muted">
-              {share
-                ? `${share.file.name} · ${share.file.kind === "folder" ? t("pub.sharedFolder") : formatBytes(share.file.size ?? 0)}`
-                : t("pub.sharedItem")}
-            </p>
+            <p className="text-base font-bold leading-tight tracking-tight">Cloud</p>
+            <p className="truncate text-xs text-muted">Cloud Drive</p>
           </div>
           {share ? (
-            <span className="text-xs font-medium capitalize text-muted">
+            <span className="shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-medium capitalize text-accent ring-1 ring-accent/20">
               {t(share.permission === "read" ? "pub.accessRead" : "pub.accessEdit")}
             </span>
           ) : null}
         </div>
       </header>
 
-      <main className="flex min-h-0 w-full flex-1 overflow-hidden p-4 sm:p-6">
+      <main
+        className={`relative flex min-h-0 w-full flex-1 p-4 sm:p-6 ${
+          share?.file.kind === "folder" ? "overflow-hidden" : "overflow-y-auto"
+        }`}
+      >
         {loading && !share && !needsPassword ? (
           <div className="flex min-h-72 flex-1 items-center justify-center">
             <Spinner aria-label={t("pub.loading")} />
           </div>
         ) : needsPassword ? (
-          <div className="mx-auto mt-8 h-fit w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">
-            <h1 className="text-lg font-semibold">{t("pub.passwordTitle")}</h1>
-            <p className="mt-1 text-sm text-muted">{t("pub.passwordHint")}</p>
+          <div className="m-auto h-fit w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-xl sm:p-8">
+            <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-accent/10 text-accent shadow-glow ring-1 ring-accent/20">
+              <LockIcon className="size-7" />
+            </div>
+            <h1 className="text-center text-lg font-semibold tracking-tight">
+              {t("pub.passwordTitle")}
+            </h1>
+            <p className="mt-1 text-center text-sm text-muted">{t("pub.passwordHint")}</p>
             <form
               className="mt-5 space-y-4"
               onSubmit={(event) => {
@@ -392,6 +404,43 @@ function PublicSharePage() {
                 {t("pub.open")}
               </Button>
             </form>
+          </div>
+        ) : share?.file.kind === "file" ? (
+          <div className="m-auto h-fit w-full max-w-md rounded-3xl border border-border bg-surface p-6 text-center shadow-xl sm:p-8">
+            <div className="mx-auto flex size-24 items-center justify-center rounded-3xl bg-accent/10 shadow-glow ring-1 ring-accent/20">
+              <FileTypeIcon file={share.file} className="size-12" />
+            </div>
+            <h1 className="mt-5 break-words text-lg font-semibold tracking-tight">
+              {share.file.name}
+            </h1>
+            <p className="mt-1 text-sm text-muted">{formatBytes(share.file.size ?? 0)}</p>
+            {error ? (
+              <div className="mt-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+                {error}
+              </div>
+            ) : null}
+            <div className="mt-6 space-y-2">
+              <Button variant="primary" className="w-full" onPress={() => void download(share.file)}>
+                <DownloadIcon className="size-4" />
+                {t("selection.download")}
+              </Button>
+              {isPreviewable(share.file) ? (
+                <Button variant="secondary" className="w-full" onPress={() => openFile(share.file)}>
+                  <EyeIcon className="size-4" />
+                  {t("pub.preview")}
+                </Button>
+              ) : null}
+              {!activePassword ? (
+                <Button
+                  variant="ghost"
+                  className="w-full"
+                  onPress={() => void copyDownloadLink(share.file)}
+                >
+                  <LinkIcon className="size-4" />
+                  {t("pub.copyLink")}
+                </Button>
+              ) : null}
+            </div>
           </div>
         ) : share ? (
           <Page className="h-full min-h-0 max-w-7xl gap-0 overflow-x-hidden">
@@ -523,7 +572,10 @@ function PublicSharePage() {
             </PageContent>
           </Page>
         ) : error ? (
-          <div className="mx-auto mt-8 h-fit max-w-lg rounded-2xl border border-border bg-surface p-6 text-center">
+          <div className="m-auto h-fit w-full max-w-md rounded-3xl border border-border bg-surface p-6 text-center shadow-xl sm:p-8">
+            <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-danger/10 text-danger">
+              <CloseIcon className="size-7" />
+            </div>
             <h1 className="text-lg font-semibold">{t("pub.unavailable")}</h1>
             <p className="mt-2 text-sm text-muted">{error}</p>
           </div>
