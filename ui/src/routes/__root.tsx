@@ -278,10 +278,12 @@ function TopBar({
   collapsed,
   desktop,
   onToggleSidebar,
+  onOpenMobile,
 }: {
   collapsed: boolean;
   desktop: boolean;
   onToggleSidebar: () => void;
+  onOpenMobile: () => void;
 }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useAppLocale();
@@ -341,24 +343,26 @@ function TopBar({
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/80 px-3 backdrop-blur-xl sm:px-5">
-      {desktop ? (
-        <Button
-          isIconOnly
-          variant="ghost"
-          size="sm"
-          className="size-9 rounded-xl"
-          onPress={onToggleSidebar}
-          aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-        >
-          {collapsed ? (
+      <Button
+        isIconOnly
+        variant="ghost"
+        size="sm"
+        className="size-9 rounded-xl"
+        onPress={desktop ? onToggleSidebar : onOpenMobile}
+        aria-label={
+          desktop ? (collapsed ? t("sidebar.expand") : t("sidebar.collapse")) : t("sidebar.open")
+        }
+      >
+        {desktop ? (
+          collapsed ? (
             <ChevronRightIcon className="size-4" />
           ) : (
             <ChevronLeftIcon className="size-4" />
-          )}
-        </Button>
-      ) : (
-        <img src="/images/apple-touch-icon.png" alt="Cloud" className="size-9 shrink-0" />
-      )}
+          )
+        ) : (
+          <MenuIcon className="size-4" />
+        )}
+      </Button>
 
       <div className="hidden min-w-0 flex-1 md:block">
         <p className="truncate text-sm font-semibold sm:text-base">{title}</p>
@@ -577,6 +581,7 @@ function Layout() {
             collapsed={collapsed}
             desktop={desktop}
             onToggleSidebar={() => setCollapsed((value) => !value)}
+            onOpenMobile={() => setMobileOpen(true)}
           />
           <main className="min-w-0 flex-1 select-none overflow-y-auto px-3 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6">
             <Outlet />
