@@ -455,6 +455,55 @@ function TopBar({
   );
 }
 
+const bottomNavKeys: ReadonlyArray<string> = ["files", "recent", "shared", "storage"];
+
+function BottomNav({ onMore }: { onMore: () => void }) {
+  const { t } = useAppLocale();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const routeSearch = useLocation({
+    select: (location) => location.search as Record<string, unknown>,
+  });
+  const itemClass =
+    "flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-medium transition-colors";
+  return (
+    <nav
+      aria-label={t("sidebar.nav")}
+      className="flex shrink-0 gap-1 border-t border-border bg-surface/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-xl"
+    >
+      {mainNav
+        .filter((item) => bottomNavKeys.includes(item.key))
+        .map((item) => {
+          const active =
+            "recent" in item
+              ? pathname === "/files" && routeSearch.recent === true
+              : item.path === "/files"
+                ? pathname === "/files" &&
+                  routeSearch.recent !== true &&
+                  routeSearch.bookmarked !== true
+                : pathname === item.path || pathname.startsWith(`${item.path}/`);
+          return (
+            <Link
+              key={item.key}
+              to={item.path}
+              search={"recent" in item ? { recent: true } : {}}
+              activeOptions={{ includeSearch: false }}
+              preload="intent"
+              aria-current={active ? "page" : undefined}
+              className={cn(itemClass, active ? "bg-accent/10 text-accent" : "text-muted")}
+            >
+              <item.icon className="size-5 shrink-0" />
+              <span className="max-w-full truncate">{t(`nav.${item.key}`)}</span>
+            </Link>
+          );
+        })}
+      <button type="button" onClick={onMore} className={cn(itemClass, "text-muted")}>
+        <MenuIcon className="size-5 shrink-0" />
+        <span className="max-w-full truncate">{t("nav.more")}</span>
+      </button>
+    </nav>
+  );
+}
+
 function Layout() {
   const navigate = useNavigate();
   const { t } = useAppLocale();
@@ -537,6 +586,7 @@ function Layout() {
           <main className="min-w-0 flex-1 select-none overflow-y-auto px-3 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6">
             <Outlet />
           </main>
+          {!desktop && <BottomNav onMore={() => setMobileOpen(true)} />}
         </div>
         <UploadShelf />
       </div>
