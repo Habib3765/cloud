@@ -401,3 +401,49 @@ foliate-view::part(foot) {
     }
   }
 }
+
+/* ─── Cloud premium polish ─── */
+@layer utilities {
+  .card {
+    box-shadow:
+      0 10px 30px -18px oklch(0 0 0 / 0.35),
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent);
+  }
+
+  [data-file-collection][data-layout="grid"] [role="row"] {
+    transition:
+      translate 0.25s var(--ease-expo),
+      box-shadow 0.25s var(--ease-expo);
+  }
+
+  @media (hover: hover) {
+    [data-file-collection][data-layout="grid"] [role="row"]:hover {
+      translate: 0 -3px;
+      box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+  }
+
+  main {
+    animation: cloud-fade 0.35s ease-out;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+}
+
+@keyframes cloud-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+  }
+
+  [data-file-collection] [role="row"] {
+    transition: none;
+  }
+}

@@ -99,7 +99,7 @@ export function FileTypeIcon({ file, className }: { file: FileTypeLike; classNam
   const extension = extensionOf(file.name);
 
   if (mime === "application/pdf" || name.endsWith(".pdf"))
-    return <FilePdfIcon className={className} />;
+    return <FilePdfIcon className={`${className ?? ""} text-red-500`} />;
   if (
     mime.includes("epub") ||
     mime.includes("mobipocket") ||
@@ -107,25 +107,25 @@ export function FileTypeIcon({ file, className }: { file: FileTypeLike; classNam
     mime.includes("comicbook") ||
     endsWithAny(name, ebookExtensions)
   )
-    return <BookIcon className={className} />;
+    return <BookIcon className={`${className ?? ""} text-amber-500`} />;
   if (mime.startsWith("image/") || endsWithAny(name, imageExtensions))
-    return <PictureIcon className={className} />;
+    return <PictureIcon className={`${className ?? ""} text-emerald-500`} />;
   if (mime.startsWith("video/") || endsWithAny(name, videoExtensions))
-    return <VideoFileIcon className={className} />;
+    return <VideoFileIcon className={`${className ?? ""} text-violet-500`} />;
   if (mime.startsWith("audio/") || endsWithAny(name, audioExtensions))
-    return <AudioFileIcon className={className} />;
-  if (endsWithAny(name, archiveExtensions)) return <FileZipIcon className={className} />;
+    return <AudioFileIcon className={`${className ?? ""} text-pink-500`} />;
+  if (endsWithAny(name, archiveExtensions)) return <FileZipIcon className={`${className ?? ""} text-yellow-600`} />;
   if (
     mime.includes("wordprocessing") ||
     mime.includes("msword") ||
     mime.includes("wordprocessingml") ||
     endsWithAny(name, wordExtensions)
   )
-    return <FileWordIcon className={className} />;
+    return <FileWordIcon className={`${className ?? ""} text-blue-500`} />;
   if (mime.includes("spreadsheet") || mime === "text/csv" || endsWithAny(name, sheetExtensions))
-    return <FileExcelIcon className={className} />;
+    return <FileExcelIcon className={`${className ?? ""} text-green-600`} />;
   if (mime.includes("presentation") || endsWithAny(name, slideExtensions))
-    return <FilePptIcon className={className} />;
+    return <FilePptIcon className={`${className ?? ""} text-orange-500`} />;
   if (
     codeExtensions.has(extension) ||
     mime.includes("json") ||
@@ -134,8 +134,8 @@ export function FileTypeIcon({ file, className }: { file: FileTypeLike; classNam
     mime.includes("xml") ||
     mime.includes("yaml")
   )
-    return <FileCodeIcon className={className} />;
+    return <FileCodeIcon className={`${className ?? ""} text-cyan-500`} />;
   if (mime.startsWith("text/") || endsWithAny(name, textExtensions))
-    return <FileTextIcon className={className} />;
+    return <FileTextIcon className={`${className ?? ""} text-slate-400`} />;
   return <FileIcon className={className} />;
 }

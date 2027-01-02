@@ -282,10 +282,10 @@ function FileCollection({
       }}
       renderEmptyState={() => (
         <div className="flex min-h-80 flex-col items-center justify-center px-6 text-center">
-          <div className="mb-3 flex size-11 items-center justify-center rounded-xl bg-default/30 text-muted">
-            <FolderIcon className="size-5" />
+          <div className="mb-4 flex size-20 items-center justify-center rounded-3xl bg-accent/10 text-accent shadow-glow ring-1 ring-accent/20">
+            <FolderIcon className="size-9" />
           </div>
-          <p className="text-sm font-medium">{emptyTitle}</p>
+          <p className="text-base font-semibold tracking-tight">{emptyTitle}</p>
           <p className="mt-1 text-xs text-muted">{emptyHint}</p>
         </div>
       )}
